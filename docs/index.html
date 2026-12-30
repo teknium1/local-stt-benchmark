@@ -25,7 +25,7 @@
   thead th { font-weight: 600; vertical-align: bottom; } thead small { display: block; font-weight: 400; color: var(--muted-foreground); }
   tr.group th { color: var(--foreground); font-weight: 600; padding-top: 20px; }
   td.best { color: var(--teal-text); font-weight: 650; } td.na { color: var(--muted-foreground); }
-  @media (max-width: 560px) { main { padding: 28px 16px 56px; } h1 { font-size: 25px; } }
+  @media (max-width: 560px) { .heat .col { font-size: 9.5px !important; } main { padding: 28px 16px 56px; } h1 { font-size: 25px; } }
 
   :root { --teal: #1fb89c; --blue: #6c9cf5; --amber: #efa524; --red: #e0506a; --grey: #8b9099; }
   * { box-sizing: border-box; }
@@ -240,7 +240,7 @@ function scatter(w) {
   for (const e of E) {
     const R = Math.sqrt(e.dl / 690) * (w < 520 ? 21 : 32), x = X(e.speed), y = Y(e.err);
     s += `<circle cx="${x}" cy="${y}" r="${R}" fill="${e.c}" fill-opacity=".28" stroke="${e.c}" stroke-width="1.5"><title>${e.n}: ${e.speed}x real time, ${e.err}% error, ${e.dl} MB download</title></circle><circle cx="${x}" cy="${y}" r="2.5" fill="${e.c}"/>`;
-    const at = e.at || (w < 520 && e.err < 15 ? 'below' : 'right');
+    const at = w < 520 && e.at ? (e.at === 'above' ? 'below' : 'above') : e.at || (w < 520 && e.err < 15 ? 'below' : 'right');
     const [lx, ly, a] = at === 'below' ? [x, y + R + 15, 'middle'] : at === 'above' ? [x, y - R - 20, 'middle'] : [x + R + 7, y - 2, 'start'];
     s += `<text class="name" x="${lx}" y="${ly}" text-anchor="${a}">${e.n}</text><text x="${lx}" y="${ly + 15}" text-anchor="${a}">${e.dl} MB${e.note && w >= 520 ? ' · ' + e.note : ''}</text>`;
   }
