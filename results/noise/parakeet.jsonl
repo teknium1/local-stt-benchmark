@@ -1,0 +1,50 @@
+{"id": "noise/airplane", "hyp": "", "det": null, "dt": 0.16681533097289503, "cpu": null}
+{"id": "noise/breathing", "hyp": "Mm.", "det": null, "dt": 0.2779865129850805, "cpu": null}
+{"id": "noise/brushing_teeth", "hyp": "", "det": null, "dt": 0.6700416828971356, "cpu": null}
+{"id": "noise/can_opening", "hyp": "", "det": null, "dt": 0.29826392396353185, "cpu": null}
+{"id": "noise/car_horn", "hyp": "", "det": null, "dt": 0.4891273609828204, "cpu": null}
+{"id": "noise/cat", "hyp": "", "det": null, "dt": 0.3367626409744844, "cpu": null}
+{"id": "noise/chainsaw", "hyp": "Uh oh.", "det": null, "dt": 0.26080341695342213, "cpu": null}
+{"id": "noise/chirping_birds", "hyp": "", "det": null, "dt": 0.4311953409342095, "cpu": null}
+{"id": "noise/church_bells", "hyp": "", "det": null, "dt": 0.4351495089940727, "cpu": null}
+{"id": "noise/clapping", "hyp": "", "det": null, "dt": 0.3348069901112467, "cpu": null}
+{"id": "noise/clock_alarm", "hyp": "", "det": null, "dt": 0.41684290603734553, "cpu": null}
+{"id": "noise/clock_tick", "hyp": "", "det": null, "dt": 0.38555522495880723, "cpu": null}
+{"id": "noise/cow", "hyp": "", "det": null, "dt": 0.3238055210094899, "cpu": null}
+{"id": "noise/crackling_fire", "hyp": "", "det": null, "dt": 0.2755722439615056, "cpu": null}
+{"id": "noise/crickets", "hyp": "", "det": null, "dt": 0.5192471700720489, "cpu": null}
+{"id": "noise/crow", "hyp": "", "det": null, "dt": 0.4534842889988795, "cpu": null}
+{"id": "noise/dog", "hyp": "", "det": null, "dt": 0.4110015600454062, "cpu": null}
+{"id": "noise/door_wood_creaks", "hyp": "", "det": null, "dt": 0.28433464805129915, "cpu": null}
+{"id": "noise/door_wood_knock", "hyp": "", "det": null, "dt": 0.18462081102188677, "cpu": null}
+{"id": "noise/drinking_sipping", "hyp": "", "det": null, "dt": 0.24886390299070626, "cpu": null}
+{"id": "noise/engine", "hyp": "", "det": null, "dt": 0.14228677190840244, "cpu": null}
+{"id": "noise/fireworks", "hyp": "", "det": null, "dt": 0.12727139296475798, "cpu": null}
+{"id": "noise/footsteps", "hyp": "", "det": null, "dt": 0.13548922294285148, "cpu": null}
+{"id": "noise/frog", "hyp": "", "det": null, "dt": 0.14043586410116404, "cpu": null}
+{"id": "noise/glass_breaking", "hyp": "", "det": null, "dt": 0.14587898703757674, "cpu": null}
+{"id": "noise/hand_saw", "hyp": "", "det": null, "dt": 0.23724966403096914, "cpu": null}
+{"id": "noise/helicopter", "hyp": "", "det": null, "dt": 0.22337150701787323, "cpu": null}
+{"id": "noise/hen", "hyp": "You don't want to do it.", "det": null, "dt": 0.5215186879504472, "cpu": null}
+{"id": "noise/insects", "hyp": "Help down.", "det": null, "dt": 0.3581951230298728, "cpu": null}
+{"id": "noise/keyboard_typing", "hyp": "", "det": null, "dt": 0.3543035910697654, "cpu": null}
+{"id": "noise/mouse_click", "hyp": "", "det": null, "dt": 0.49036327900830656, "cpu": null}
+{"id": "noise/pig", "hyp": "That's good.", "det": null, "dt": 0.5221974500454962, "cpu": null}
+{"id": "noise/pouring_water", "hyp": "", "det": null, "dt": 0.5668297230731696, "cpu": null}
+{"id": "noise/rain", "hyp": "", "det": null, "dt": 0.30359751102514565, "cpu": null}
+{"id": "noise/rooster", "hyp": "", "det": null, "dt": 0.36380350205581635, "cpu": null}
+{"id": "noise/sea_waves", "hyp": "", "det": null, "dt": 0.5435618991032243, "cpu": null}
+{"id": "noise/sheep", "hyp": "", "det": null, "dt": 0.40449398604687303, "cpu": null}
+{"id": "noise/siren", "hyp": "", "det": null, "dt": 0.340776722994633, "cpu": null}
+{"id": "noise/snoring", "hyp": "", "det": null, "dt": 0.45581913099158555, "cpu": null}
+{"id": "noise/syn_hiss", "hyp": "", "det": null, "dt": 0.3396973880007863, "cpu": null}
+{"id": "noise/syn_hum", "hyp": "", "det": null, "dt": 0.37085477204527706, "cpu": null}
+{"id": "noise/syn_loudhiss", "hyp": "", "det": null, "dt": 0.6589346879627556, "cpu": null}
+{"id": "noise/syn_zeros", "hyp": "", "det": null, "dt": 0.23556931095663458, "cpu": null}
+{"id": "noise/thunderstorm", "hyp": "", "det": null, "dt": 0.3222152719972655, "cpu": null}
+{"id": "noise/toilet_flush", "hyp": "", "det": null, "dt": 0.35042410902678967, "cpu": null}
+{"id": "noise/train", "hyp": "", "det": null, "dt": 0.38793110207188874, "cpu": null}
+{"id": "noise/vacuum_cleaner", "hyp": "", "det": null, "dt": 0.3342488349881023, "cpu": null}
+{"id": "noise/washing_machine", "hyp": "", "det": null, "dt": 0.5299052960472181, "cpu": null}
+{"id": "noise/water_drops", "hyp": "", "det": null, "dt": 0.8288529990240932, "cpu": null}
+{"id": "noise/wind", "hyp": "", "det": null, "dt": 0.3371107979910448, "cpu": null}

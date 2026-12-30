@@ -1,0 +1,36 @@
+{"id": "jargon/en-US-AriaNeural/00", "hyp": "Rebase my branch onto Origin main and force push with lease."}
+{"id": "jargon/en-US-AriaNeural/01", "hyp": "Open a pull request against the Hermes agent repo and tag it as a bug fix."}
+{"id": "jargon/en-US-AriaNeural/02", "hyp": "Check why the systemd service keeps restarting on the staging box."}
+{"id": "jargon/en-US-AriaNeural/03", "hyp": "Run PyTest on the test's gateway folder and show me the failures."}
+{"id": "jargon/en-US-AriaNeural/04", "hyp": "Add a retry with exponential back off to the Telegram adapter."}
+{"id": "jargon/en-US-AriaNeural/05", "hyp": "Can you grab the logs for a 401 from the Open Router API?"}
+{"id": "jargon/en-US-AriaNeural/06", "hyp": "Upgrade the Postger's container and rerun the Olympic Migration."}
+{"id": "jargon/en-US-AriaNeural/07", "hyp": "Write a TypeScript hook that debounces the search input."}
+{"id": "jargon/en-US-AriaNeural/08", "hyp": "Spin up a Docker container with Kuda and install PyTorch."}
+{"id": "jargon/en-US-AriaNeural/09", "hyp": "Remind me tomorrow at 9.30 to email Priya about the invoice."}
+{"id": "jargon/en-US-AriaNeural/10", "hyp": "Switch the default model to Claude Opus and set reasoning effort to low."}
+{"id": "jargon/en-US-AriaNeural/11", "hyp": "Convert this JSON file to Yamel and commit it."}
+{"id": "jargon/en-GB-SoniaNeural/00", "hyp": "Rebase my branch onto Origin Maine and force push with lease."}
+{"id": "jargon/en-GB-SoniaNeural/01", "hyp": "Open a pull request against the Hermes agent repo and tag it as a bug fix."}
+{"id": "jargon/en-GB-SoniaNeural/02", "hyp": "Check why the system service keeps restarting on the staging box."}
+{"id": "jargon/en-GB-SoniaNeural/03", "hyp": "Run PyTist on the tests gateway folder and show me the failures."}
+{"id": "jargon/en-GB-SoniaNeural/04", "hyp": "Add a retry with exponential back off to the Telegram adapter."}
+{"id": "jargon/en-GB-SoniaNeural/05", "hyp": "Can you grab the logs for a 401 from the Open Router API?"}
+{"id": "jargon/en-GB-SoniaNeural/06", "hyp": "Upgrade the Postger's container and rerun the Olympic migration."}
+{"id": "jargon/en-GB-SoniaNeural/07", "hyp": "Write a type script hook that debounces the search input."}
+{"id": "jargon/en-GB-SoniaNeural/08", "hyp": "Spin up a Docker container with QDA and install PY TORCH."}
+{"id": "jargon/en-GB-SoniaNeural/09", "hyp": "Remind me tomorrow at nine thirty to email Prier about the invoice."}
+{"id": "jargon/en-GB-SoniaNeural/10", "hyp": "Switch the default model to Claude Opus and set reasoning effort to low."}
+{"id": "jargon/en-GB-SoniaNeural/11", "hyp": "Convert this JSON file to YML and commit it."}
+{"id": "jargon/en-IN-PrabhatNeural/00", "hyp": "Rebase my branch onto Origin main and Force Push withley's."}
+{"id": "jargon/en-IN-PrabhatNeural/01", "hyp": "Open a pull request against the Harm's agent repo and tag it as a bug fix."}
+{"id": "jargon/en-IN-PrabhatNeural/02", "hyp": "Check why the systemd service keeps restarting on the staging box."}
+{"id": "jargon/en-IN-PrabhatNeural/03", "hyp": "Run PyTest on the test's gateway folder and show me the failures."}
+{"id": "jargon/en-IN-PrabhatNeural/04", "hyp": "Add a retry with exponential back off to the Telegram adapter."}
+{"id": "jargon/en-IN-PrabhatNeural/05", "hyp": "Can you grab the logs for a four of one from the OpenOuter API?"}
+{"id": "jargon/en-IN-PrabhatNeural/06", "hyp": "Upgrade the postgrace container and rein the Olympic migration."}
+{"id": "jargon/en-IN-PrabhatNeural/07", "hyp": "Write a type script hooked that debounces the search input."}
+{"id": "jargon/en-IN-PrabhatNeural/08", "hyp": "Spin up a Docker container with Kuda and install PYTORC."}
+{"id": "jargon/en-IN-PrabhatNeural/09", "hyp": "Remind me tomorrow at nine thirty to email Priya about the invoice."}
+{"id": "jargon/en-IN-PrabhatNeural/10", "hyp": "Switch the default model to Clog opus and set reasoning effort to low."}
+{"id": "jargon/en-IN-PrabhatNeural/11", "hyp": "Convert this Joso file to YAML and commit it."}

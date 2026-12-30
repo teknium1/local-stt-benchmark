@@ -1,0 +1,17 @@
+# Python 3.12, the versions every result was made with
+av==18.1.1
+ctranslate2==4.9.5
+edge-tts==7.4.3
+faster-whisper==1.2.1
+jiwer==4.0.0
+numpy==2.6.0
+onnxruntime==1.32.0
+opencc-python-reimplemented==0.1.7
+RapidFuzz==4.0.1
+sherpa-onnx==1.13.8
+sherpa-onnx-core==1.13.8
+soundfile==0.14.0
+tokenizers==0.23.3
+transcribe-cpp==0.6.0
+transcribe-cpp-native==0.6.0
+whisper_normalizer==1.1.1

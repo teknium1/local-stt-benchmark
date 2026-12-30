@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local speech-to-text on one CPU core: TinyASR, Cohere, Parakeet, Whisper</title>
+<style>
+  :root { color-scheme: dark; --bg: #101112; --foreground: #ececea; --muted-foreground: #9b9d9f; --line: #2a2c2e; --teal-text: #35cfb2; }
+  @media (prefers-color-scheme: light) { :root { color-scheme: light; --bg: #fff; --foreground: #1a1b1c; --muted-foreground: #63666a; --line: #dfe1e3; --teal-text: #087a65; } }
+  body { margin: 0; background: var(--bg); color: var(--foreground); font: 16px/1.55 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 48px 28px 80px; }
+  h1 { font-size: 30px; line-height: 1.2; font-weight: 650; margin: 0 0 12px; text-wrap: balance; }
+  h2 { font-size: 19px; font-weight: 600; margin: 0; }
+  .lead { max-width: 68ch; margin: 0 0 44px; color: var(--muted-foreground); }
+  a { color: var(--teal-text); }
+  .lead b { color: var(--foreground); font-weight: 600; }
+  .block { margin-top: 56px; }
+  .block > p, .block li { max-width: 68ch; }
+  .block > p { margin: 6px 0 0; }
+  ol, ul { margin: 10px 0 0; padding-left: 22px; } li + li { margin-top: 8px; }
+  .scroll { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 0 7px 16px; border-bottom: 1px solid var(--line); font-weight: 400; }
+  th:first-child { text-align: left; padding-left: 0; color: var(--muted-foreground); }
+  thead th { font-weight: 600; vertical-align: bottom; } thead small { display: block; font-weight: 400; color: var(--muted-foreground); }
+  tr.group th { color: var(--foreground); font-weight: 600; padding-top: 20px; }
+  td.best { color: var(--teal-text); font-weight: 650; } td.na { color: var(--muted-foreground); }
+  @media (max-width: 560px) { main { padding: 28px 16px 56px; } h1 { font-size: 25px; } }
+
+  :root { --teal: #1fb89c; --blue: #6c9cf5; --amber: #efa524; --red: #e0506a; --grey: #8b9099; }
+  * { box-sizing: border-box; }
+  
+  #charts section + section { margin-top: 44px; }
+  #charts { font-size: 13px; line-height: 1.4; }
+  #charts p { margin: 2px 0 12px; color: var(--muted-foreground); }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--muted-foreground); font-family: inherit; font-size: 12px; }
+  svg .name { fill: var(--foreground); font-weight: 600; font-size: 13px; }
+  svg .rule { stroke: var(--foreground); stroke-opacity: .12; }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin: 0 4px 0 10px; vertical-align: -1px; }
+  .key:first-child { margin-left: 0; }
+  .heat { display: grid; gap: 3px; align-items: center; }
+  .heat .row { color: var(--muted-foreground); white-space: nowrap; padding-right: 6px; }
+  .heat .col { color: var(--muted-foreground); font-size: 11px; text-align: center; }
+  .tile { border-radius: 4px; text-align: center; font-size: 11px; font-variant-numeric: tabular-nums; height: var(--th); line-height: var(--th); }
+  .good { background: color-mix(in srgb, var(--teal) 62%, transparent); }
+  .ok { background: color-mix(in srgb, var(--teal) 26%, transparent); }
+  .mid { background: var(--amber); color: #201500; }
+  .bad { background: color-mix(in srgb, var(--red) 42%, transparent); }
+  .none { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 14%, transparent); color: var(--muted-foreground); }
+  .costs { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(200px, 30%), 1fr)); gap: 18px 28px; }
+  .costs h3 { font-size: 12px; font-weight: 600; margin: 0 0 5px; }
+  .bar { display: grid; grid-template-columns: 82px 1fr 50px; gap: 6px; align-items: center; height: 19px; font-size: 12px; }
+  .bar span { color: var(--muted-foreground); white-space: nowrap; }
+  .bar i { display: block; height: 9px; min-width: 2px; border-radius: 3px; }
+  .bar b { font-weight: 400; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+<h1>TinyASR can replace Whisper as the free local default</h1>
+<p class="lead"><b>TinyASR is about {{size_ratio}} times smaller to download than Whisper base, about {{speed_ratio}} times faster, and more accurate in all 18 languages tested.</b> Meeting recordings are the one test where it did slightly worse. Cohere Transcribe 2 Nano is more accurate still, but knows only 14 languages and can’t show live text. Run by Nous Research for <a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a>, December 2026. <a href="https://github.com/teknium1/local-stt-benchmark">Code, clip lists and raw results</a>.</p>
+
+<div id="charts">
+<section>
+  <h2>Speed against accuracy</h2>
+  <p>Higher is more accurate, further right is faster. Bigger bubble means bigger download.</p>
+  <svg id="scatter" role="img" aria-label="TinyASR is fastest at {{tiny_speed}} times real time. Cohere Nano is most accurate at {{cohere_eu8}} percent error."></svg>
+</section>
+
+<section>
+  <h2>Error rate by language</h2>
+  <p><span class="key good"></span>under 6%<span class="key ok"></span>6–10%<span class="key mid"></span>10–20%<span class="key bad"></span>over 20%<span class="key none"></span>not supported</p>
+  <div class="heat" id="heat"></div>
+</section>
+
+<section>
+  <h2>What each one costs to run</h2>
+  <p>Shorter is better, except for languages.</p>
+  <div class="costs" id="costs"></div>
+</section>
+</div>
+
+<div class="block">
+<h2>All the numbers</h2>
+<p>Green is best in the row. A dash means the model doesn’t support those languages.</p>
+<div class="scroll"><table>
+<thead><tr><th></th><th scope="col">TinyASR</th><th scope="col">Cohere Nano<small>4-bit</small></th><th scope="col">Parakeet v3</th><th scope="col">Whisper small</th><th scope="col">Whisper base<small>Hermes default</small></th></tr></thead>
+<tbody>
+{{table}}
+</tbody></table></div>
+</div>
+
+<div class="block">
+<h2>Known problems with TinyASR</h2>
+<ul>
+<li><b>It can drop whole phrases in long audio.</b> After this comparison we found that its default beam search does this: 58 of 80 words went missing in one joined Dutch clip. We built a patched version, <a href="https://github.com/NousResearch/hermes-asr">hermes-asr</a>. The numbers here are for the unpatched one.</li>
+<li><b>It’s new.</b> The project was seven weeks old when we tested it.</li>
+<li><b>Short clips confuse language detection.</b> It was right on {{lid_full}}% of full clips, but only {{lid_short}}% on the first 1.5 seconds. Whisper base got {{lid_short_whisper}}%.</li>
+<li><b>Messy English can come back empty.</b> It picked the wrong language on {{lid_wrong}} of {{lid_hard}} meeting and earnings-call clips. Retrying the empty results as English cut the error on those clips from {{wer_auto}}% to {{wer_retry}}%. Telling it the language up front gave {{wer_told}}%.</li>
+<li><b>Each language group is another download</b> of about 35 to 50 MB unpacked, fetched when first needed.</li>
+</ul>
+</div>
+
+<div class="block">
+<h2>How we tested</h2>
+<ul>
+<li>Every model heard the same {{clips}} clips: 20 for each of 18 languages (FLEURS, read speech), plus 20 each from meetings (AMI) and earnings calls (Earnings-22). That is a small sample. Treat gaps of a point or two as ties.</li>
+<li>TinyASR, Whisper and Cohere picked the language themselves. Parakeet takes no language setting. TinyASR got half a second of silence before and after each clip; the others got the clip as it was.</li>
+<li>Jargon is 36 synthetic clips of developer requests. In that test every model got the added silence, and all but Parakeet were told the clip was English. Cohere used its “clean” style there and its default style everywhere else.</li>
+<li>Noise is 50 clips with no speech. We count a clip if the model wrote anything.</li>
+<li>Errors are counted per word, or per character for Chinese, Japanese and Korean. They can pass 100% when a model adds words. Averages over languages give each language the same weight.</li>
+<li>Speed is CPU time for one thread on a Cortex-X925 core of a busy Linux ARM machine, over 36 clips. The wait is wall-clock time, so it includes some noise from other work. We haven’t measured speed on Windows, Mac or x64.</li>
+<li>Download and disk sizes are for Linux ARM64: the model files plus every Python package the engine needs. 1 MB is 1,000,000 bytes.</li>
+<li>The makers of these models have not reviewed this page.</li>
+</ul>
+</div>
+</main>
+<script>
+const E = {{E}};
+const _ = null; // language not supported
+const H = {{H}}; // short label, full name, then errors in the order of E
+
+function scatter(w) {
+  const h = 270, l = 38, r = 14, t = 8, b = 40, pw = w - l - r, ph = h - t - b;
+  const lo = Math.log(1.3), hi = Math.log(w < 520 ? 130 : 90);
+  const X = v => l + (Math.log(v) - lo) / (hi - lo) * pw, Y = v => t + v / 25 * ph;
+  let s = '';
+  for (const v of [0, 5, 10, 15, 20, 25]) s += `<line class="rule" x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l - 7}" y="${Y(v) + 4}" text-anchor="end">${v}%</text>`;
+  for (const v of [2, 5, 10, 25, 50]) s += `<text x="${X(v)}" y="${h - 22}" text-anchor="middle">${v}x</text>`;
+  s += `<text x="${l}" y="${h - 3}">${w >= 520 ? 'Error, average of 8 European languages' : 'Error, 8 languages'}</text>`;
+  s += `<text x="${w - r}" y="${h - 3}" text-anchor="end">${w >= 520 ? 'Speed, times real time on one CPU core' : 'Speed vs real time'}</text>`;
+  for (const e of E) {
+    const R = Math.sqrt(e.dl / 690) * (w < 520 ? 21 : 32), x = X(e.speed), y = Y(e.err);
+    s += `<circle cx="${x}" cy="${y}" r="${R}" fill="${e.c}" fill-opacity=".28" stroke="${e.c}" stroke-width="1.5"><title>${e.n}: ${e.speed}x real time, ${e.err}% error, ${e.dl} MB download</title></circle><circle cx="${x}" cy="${y}" r="2.5" fill="${e.c}"/>`;
+    const at = e.at || (w < 520 && e.err < 15 ? 'below' : 'right');
+    const [lx, ly, a] = at === 'below' ? [x, y + R + 15, 'middle'] : at === 'above' ? [x, y - R - 20, 'middle'] : [x + R + 7, y - 2, 'start'];
+    s += `<text class="name" x="${lx}" y="${ly}" text-anchor="${a}">${e.n}</text><text x="${lx}" y="${ly + 15}" text-anchor="${a}">${e.dl} MB${e.note && w >= 520 ? ' · ' + e.note : ''}</text>`;
+  }
+  const el = document.getElementById('scatter');
+  el.setAttribute('viewBox', `0 0 ${w} ${h}`); el.style.height = h + 'px'; el.innerHTML = s;
+}
+
+function heat(w) {
+  const el = document.getElementById('heat'), wide = w >= 600;
+  const tile = (row, k) => {
+    const v = row[k + 2];
+    if (v === null) return `<div class="tile none" title="${E[k].n}, ${row[1]}: not supported">–</div>`;
+    const c = v < 6 ? 'good' : v < 10 ? 'ok' : v <= 20 ? 'mid' : 'bad';
+    return `<div class="tile ${c}" title="${E[k].n}, ${row[1]}: ${v}%">${v < 9.95 ? v.toFixed(1) : Math.round(v)}</div>`;
+  };
+  el.style.setProperty('--th', wide ? '30px' : '19px');
+  if (wide) {
+    el.style.gridTemplateColumns = `auto repeat(${H.length}, minmax(0, 1fr))`;
+    el.innerHTML = E.map((e, k) => `<div class="row">${e.n}</div>` + H.map(r => tile(r, k)).join('')).join('')
+      + '<div></div>' + H.map(r => `<div class="col" title="${r[1]}">${r[0]}</div>`).join('');
+  } else {
+    el.style.gridTemplateColumns = `auto repeat(${E.length}, minmax(0, 1fr))`;
+    el.innerHTML = '<div></div>' + E.map(e => `<div class="col">${e.n.replace(' ', '<br>')}</div>`).join('')
+      + H.map(r => `<div class="row">${r[1].replace(' (AMI)', '')}</div>` + E.map((e, k) => tile(r, k)).join('')).join('');
+  }
+}
+
+const mb = v => v >= 1000 ? (v / 1000).toFixed(1) + ' GB' : v + ' MB';
+document.getElementById('costs').innerHTML = [
+  ['First download', 'dl', mb], ['On disk', 'disk', mb], ['Peak memory', 'mem', mb],
+  ['Wait for an 11-second clip', 'wait', v => v.toFixed(v < 1 ? 2 : 1) + ' s'], ['Languages supported', 'lang', v => v], ['Invented text, 50 noise clips', 'noise', v => v],
+].map(([t, k, f]) => {
+  const m = Math.max(...E.map(e => e[k]));
+  return `<div><h3>${t}</h3>` + E.map(e => `<div class="bar"><span>${e.n}</span><i style="width:${e[k] / m * 100}%;background:${e.c}"></i><b>${f(e[k])}</b></div>`).join('') + '</div>';
+}).join('');
+
+let last = 0;
+const box = document.getElementById('charts');
+const draw = () => { const w = box.clientWidth; if (w && w !== last) { last = w; scatter(w); heat(w); } };
+draw();
+new ResizeObserver(draw).observe(box);
+</script>
+</body>
+</html>

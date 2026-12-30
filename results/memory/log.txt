@@ -1,0 +1,14 @@
+# Printed by the original bench.py after transcribing the 8 clips in results/memory/*.jsonl on one core. VmHWM is peak
+# resident memory of the whole Python process in MB (KiB / 1024). Copied from the saved run output, all passes.
+tiny-auto-pad load 0.03 n 8 audio 70 wall 1.1 {'VmRSS': 114, 'VmHWM': 116} threads 1
+tiny-auto-pad load 0.03 n 8 audio 70 wall 1.1 {'VmRSS': 114, 'VmHWM': 116} threads 1
+fw-small-auto load 0.81 n 8 audio 70 wall 45.2 {'VmRSS': 558, 'VmHWM': 688} threads 1
+fw-small-auto load 1.35 n 8 audio 70 wall 45.6 {'VmRSS': 545, 'VmHWM': 679} threads 1
+parakeet load 2.28 n 8 audio 70 wall 2.9 {'VmRSS': 1203, 'VmHWM': 1203} threads 1
+parakeet load 1.4 n 8 audio 70 wall 2.9 {'VmRSS': 1170, 'VmHWM': 1170} threads 1
+cohere-q4 load 0.48 n 8 audio 70 wall 11.7 {'VmRSS': 516, 'VmHWM': 590} threads 1
+cohere-q4 load 0.1 n 8 audio 70 wall 11.6 {'VmRSS': 516, 'VmHWM': 590} threads 1
+cohere-q8 load 0.12 n 8 audio 70 wall 10.6 {'VmRSS': 489, 'VmHWM': 774} threads 1
+cohere-q8 load 0.12 n 8 audio 70 wall 10.9 {'VmRSS': 680, 'VmHWM': 754} threads 1
+fw-base-auto load 0.61 n 8 audio 70 wall 15.1 {'VmRSS': 296, 'VmHWM': 364} threads 1
+fw-base-auto load 0.41 n 8 audio 70 wall 15.1 {'VmRSS': 296, 'VmHWM': 365} threads 1

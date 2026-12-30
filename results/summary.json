@@ -1,0 +1,448 @@
+{
+ "clips_common": 400,
+ "engines": {
+  "tiny-auto-pad": {
+   "error_rate": {
+    "en": 5.2154,
+    "es": 3.7578,
+    "fr": 8.9744,
+    "de": 7.7778,
+    "pt": 7.1168,
+    "it": 4.7337,
+    "nl": 12.0536,
+    "pl": 11.0769,
+    "ru": 12.8535,
+    "uk": 7.3239,
+    "ar": 6.326,
+    "vi": 5.3265,
+    "zh": 8.6957,
+    "ja": 6.2312,
+    "ko": 3.5915,
+    "tr": 8.2228,
+    "hi": 14.2315,
+    "id": 5.7935,
+    "ami": 17.4265,
+    "earnings22": 11.9651
+   },
+   "error_rate_mean": {
+    "european_8": 7.5883,
+    "russian_ukrainian": 10.0887,
+    "ar_vi_zh_ja_ko": 6.0342,
+    "tr_hi_id": 9.4159,
+    "cohere_13": 6.9906,
+    "all_18": 7.739
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ru",
+    "uk",
+    "ar",
+    "vi",
+    "zh",
+    "ja",
+    "ko",
+    "tr",
+    "hi",
+    "id"
+   ],
+   "jargon_wer": 10.4478,
+   "noise_clips_with_text": {},
+   "empty_on_speech": 1,
+   "speed": {
+    "runs": 4,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 47.53,
+    "per_run": [
+     45.75,
+     47.19,
+     48.58,
+     48.72
+    ],
+    "median_wait_s": 0.245,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 116
+  },
+  "cohere-q4": {
+   "error_rate": {
+    "en": 3.8549,
+    "es": 2.2965,
+    "fr": 5.4487,
+    "de": 3.3333,
+    "pt": 4.0146,
+    "it": 1.5779,
+    "nl": 6.25,
+    "pl": 6.1538,
+    "ru": 109.5116,
+    "uk": 104.507,
+    "ar": 4.3796,
+    "vi": 3.9519,
+    "zh": 7.6462,
+    "ja": 3.7186,
+    "ko": 2.1324,
+    "tr": 125.9947,
+    "hi": 103.7951,
+    "id": 103.7783,
+    "ami": 8.9159,
+    "earnings22": 6.1135
+   },
+   "error_rate_mean": {
+    "european_8": 4.1162,
+    "russian_ukrainian": 107.0093,
+    "ar_vi_zh_ja_ko": 4.3657,
+    "tr_hi_id": 111.1894,
+    "cohere_13": 4.2122,
+    "all_18": 33.4636
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ar",
+    "vi",
+    "zh",
+    "ja",
+    "ko"
+   ],
+   "jargon_wer": 4.9751,
+   "noise_clips_with_text": {
+    "noise/breathing": "うん。"
+   },
+   "empty_on_speech": 3,
+   "hit_output_limit": [
+    "fleurs/hi/008",
+    "fleurs/id/004",
+    "fleurs/id/007",
+    "fleurs/id/015",
+    "fleurs/ru/008",
+    "fleurs/tr/004",
+    "fleurs/tr/012"
+   ],
+   "speed": {
+    "runs": 2,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 5.79,
+    "per_run": [
+     5.79,
+     5.78
+    ],
+    "median_wait_s": 1.855,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 590
+  },
+  "cohere-q8": {
+   "error_rate": {
+    "en": 3.8549,
+    "es": 2.5052,
+    "fr": 5.7692,
+    "de": 3.3333,
+    "pt": 3.6496,
+    "it": 1.9724,
+    "nl": 5.8036,
+    "pl": 5.8462,
+    "ru": 108.9974,
+    "uk": 107.0423,
+    "ar": 4.1363,
+    "vi": 4.4674,
+    "zh": 7.946,
+    "ja": 3.3166,
+    "ko": 2.0202,
+    "tr": 102.122,
+    "hi": 99.6205,
+    "id": 100.0,
+    "ami": 8.9159,
+    "earnings22": 6.2882
+   },
+   "error_rate_mean": {
+    "european_8": 4.0918,
+    "russian_ukrainian": 108.0198,
+    "ar_vi_zh_ja_ko": 4.3773,
+    "tr_hi_id": 100.5808,
+    "cohere_13": 4.2016,
+    "all_18": 31.8002
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ar",
+    "vi",
+    "zh",
+    "ja",
+    "ko"
+   ],
+   "jargon_wer": 4.4776,
+   "noise_clips_with_text": {
+    "noise/breathing": "うん。",
+    "noise/cow": "うん。",
+    "noise/snoring": "うん。"
+   },
+   "empty_on_speech": 3,
+   "hit_output_limit": [
+    "fleurs/id/007",
+    "fleurs/uk/014"
+   ],
+   "speed": {
+    "runs": 2,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 6.68,
+    "per_run": [
+     6.61,
+     6.75
+    ],
+    "median_wait_s": 1.617,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 774
+  },
+  "parakeet": {
+   "error_rate": {
+    "en": 3.6281,
+    "es": 2.5052,
+    "fr": 6.891,
+    "de": 4.0,
+    "pt": 5.4745,
+    "it": 1.3807,
+    "nl": 8.0357,
+    "pl": 8.3077,
+    "ru": 7.9692,
+    "uk": 7.3239,
+    "ar": 132.8467,
+    "vi": 100.0,
+    "zh": 107.6462,
+    "ja": 162.7136,
+    "ko": 171.0438,
+    "tr": 101.061,
+    "hi": 99.4307,
+    "id": 93.4509,
+    "ami": 8.9159,
+    "earnings22": 6.7249
+   },
+   "error_rate_mean": {
+    "european_8": 5.0279,
+    "russian_ukrainian": 7.6465,
+    "ar_vi_zh_ja_ko": 134.85,
+    "tr_hi_id": 97.9809,
+    "cohere_13": 54.9595,
+    "all_18": 56.8727
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ru",
+    "uk"
+   ],
+   "jargon_wer": 8.209,
+   "noise_clips_with_text": {
+    "noise/breathing": "Mm.",
+    "noise/chainsaw": "Uh oh.",
+    "noise/hen": "You don't want to do it.",
+    "noise/insects": "Help down.",
+    "noise/pig": "That's good."
+   },
+   "empty_on_speech": 22,
+   "speed": {
+    "runs": 4,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 24.2,
+    "per_run": [
+     23.8,
+     23.62,
+     24.85,
+     24.58
+    ],
+    "median_wait_s": 0.468,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 1203
+  },
+  "fw-small-auto": {
+   "error_rate": {
+    "en": 5.6689,
+    "es": 4.3841,
+    "fr": 13.141,
+    "de": 6.8889,
+    "pt": 7.1168,
+    "it": 7.8895,
+    "nl": 18.5268,
+    "pl": 17.2308,
+    "ru": 14.3959,
+    "uk": 16.9014,
+    "ar": 22.3844,
+    "vi": 18.7285,
+    "zh": 12.2939,
+    "ja": 11.1558,
+    "ko": 4.0404,
+    "tr": 18.5676,
+    "hi": 60.5313,
+    "id": 15.1134,
+    "ami": 16.3121,
+    "earnings22": 11.7904
+   },
+   "error_rate_mean": {
+    "european_8": 10.1059,
+    "russian_ukrainian": 15.6486,
+    "ar_vi_zh_ja_ko": 13.7206,
+    "tr_hi_id": 31.4041,
+    "cohere_13": 11.4961,
+    "all_18": 15.2755
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ru",
+    "uk",
+    "ar",
+    "vi",
+    "zh",
+    "ja",
+    "ko",
+    "tr",
+    "hi",
+    "id"
+   ],
+   "jargon_wer": 8.209,
+   "noise_clips_with_text": {
+    "noise/toilet_flush": "Thank you.",
+    "noise/wind": "You"
+   },
+   "empty_on_speech": 0,
+   "speed": {
+    "runs": 1,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 1.78,
+    "per_run": [
+     1.78
+    ],
+    "median_wait_s": 7.677,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 688
+  },
+  "fw-base-auto": {
+   "error_rate": {
+    "en": 10.2041,
+    "es": 9.6033,
+    "fr": 25.9615,
+    "de": 14.6667,
+    "pt": 16.2409,
+    "it": 18.5404,
+    "nl": 37.7232,
+    "pl": 33.5385,
+    "ru": 19.2802,
+    "uk": 39.7183,
+    "ar": 41.8491,
+    "vi": 35.0515,
+    "zh": 18.2909,
+    "ja": 18.6935,
+    "ko": 10.5499,
+    "tr": 27.8515,
+    "hi": 107.9696,
+    "id": 31.4861,
+    "ami": 16.0081,
+    "earnings22": 14.8472
+   },
+   "error_rate_mean": {
+    "european_8": 20.8098,
+    "russian_ukrainian": 29.4993,
+    "ar_vi_zh_ja_ko": 24.887,
+    "tr_hi_id": 55.7691,
+    "cohere_13": 22.378,
+    "all_18": 28.7344
+   },
+   "supported_languages_tested": [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "pt",
+    "it",
+    "nl",
+    "pl",
+    "ru",
+    "uk",
+    "ar",
+    "vi",
+    "zh",
+    "ja",
+    "ko",
+    "tr",
+    "hi",
+    "id"
+   ],
+   "jargon_wer": 12.1891,
+   "noise_clips_with_text": {
+    "noise/breathing": "んー",
+    "noise/chainsaw": "Oh"
+   },
+   "empty_on_speech": 0,
+   "speed": {
+    "runs": 2,
+    "clips_per_run": 36,
+    "times_real_time_cpu": 4.9,
+    "per_run": [
+     4.92,
+     4.88
+    ],
+    "median_wait_s": 2.193,
+    "median_clip_s": 11.25
+   },
+   "peak_memory_mb": 365
+  }
+ },
+ "language_detection": {
+  "tinylid_full_fleurs_clips": [
+   1064,
+   1080
+  ],
+  "first_1_5_seconds": {
+   "tinylid": [
+    189,
+    270
+   ],
+   "whisper_base": [
+    188,
+    270
+   ]
+  },
+  "real_english_wrong": [
+   6,
+   120
+  ],
+  "real_english_wer": {
+   "detected": 16.2168,
+   "detected_retry_empty_as_english": 15.2425,
+   "told_english": 15.2628
+  }
+ }
+}

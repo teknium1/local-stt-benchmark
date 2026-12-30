@@ -1,0 +1,232 @@
+{
+ "tiny-auto-pad": {
+  "python_packages": 0,
+  "model_files": [
+   "tinyasr/en-ru-uk.tzf",
+   "tinyasr/tinylid.bin",
+   "tinyasr/silero_vad.onnx"
+  ],
+  "model_download_bytes": 39215808,
+  "model_disk_bytes": 44904906,
+  "engine": {
+   "Linux ARM64": {
+    "download_bytes": 575903,
+    "disk_bytes": 1297120
+   }
+  },
+  "no_prebuilt_wheel": {}
+ },
+ "cohere-q4": {
+  "python_packages": 2,
+  "model_files": [
+   "cohere/cohere-transcribe-2.0-nano-Q4_K_M.gguf"
+  ],
+  "model_download_bytes": 334728224,
+  "model_disk_bytes": 334728224,
+  "engine": {
+   "Linux ARM64": {
+    "download_bytes": 18563367,
+    "disk_bytes": 55652913,
+    "wheels": {
+     "transcribe_cpp-0.6.0-py3-none-any.whl": 53215,
+     "transcribe_cpp_native-0.6.0-py3-none-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": 18510152
+    }
+   },
+   "Windows x64": {
+    "download_bytes": 18337110,
+    "disk_bytes": 56968521,
+    "wheels": {
+     "transcribe_cpp-0.6.0-py3-none-any.whl": 53215,
+     "transcribe_cpp_native-0.6.0-py3-none-win_amd64.whl": 18283895
+    }
+   }
+  },
+  "no_prebuilt_wheel": {
+   "Windows ARM64": [
+    "transcribe-cpp-native==0.6.0"
+   ]
+  }
+ },
+ "parakeet": {
+  "python_packages": 2,
+  "model_files": [
+   "parakeet/encoder.int8.onnx",
+   "parakeet/decoder.int8.onnx",
+   "parakeet/joiner.int8.onnx",
+   "parakeet/tokens.txt"
+  ],
+  "model_download_bytes": 671607391,
+  "model_disk_bytes": 671607391,
+  "engine": {
+   "Linux ARM64": {
+    "download_bytes": 17530371,
+    "disk_bytes": 51456352,
+    "wheels": {
+     "sherpa_onnx-1.13.8-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl": 4176945,
+     "sherpa_onnx_core-1.13.8-py3-none-manylinux2014_aarch64.whl": 13353426
+    }
+   },
+   "Windows x64": {
+    "download_bytes": 19191437,
+    "disk_bytes": 52149888,
+    "wheels": {
+     "sherpa_onnx-1.13.8-cp312-cp312-win_amd64.whl": 2287856,
+     "sherpa_onnx_core-1.13.8-py3-none-win_amd64.whl": 16903581
+    }
+   }
+  },
+  "no_prebuilt_wheel": {}
+ },
+ "fw-small-auto": {
+  "python_packages": 23,
+  "model_files": [
+   "whisper-small/config.json",
+   "whisper-small/model.bin",
+   "whisper-small/tokenizer.json",
+   "whisper-small/vocabulary.txt"
+  ],
+  "model_download_bytes": 486212372,
+  "model_disk_bytes": 486212372,
+  "engine": {
+   "Linux ARM64": {
+    "download_bytes": 88627502,
+    "disk_bytes": 266337594,
+    "wheels": {
+     "anyio-4.17.0-py3-none-any.whl": 134670,
+     "av-18.1.1-cp311-abi3-manylinux_2_28_aarch64.whl": 34961431,
+     "click-8.5.1-py3-none-any.whl": 126163,
+     "ctranslate2-4.9.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": 2302170,
+     "faster_whisper-1.2.1-py3-none-any.whl": 1118909,
+     "filelock-4.7.0-py3-none-any.whl": 250968,
+     "flatbuffers-26.12.11-py3-none-any.whl": 30962,
+     "fsspec-2026.9.0-py3-none-any.whl": 221738,
+     "h11-0.16.0-py3-none-any.whl": 37515,
+     "hf_xet-1.8.2-cp38-abi3-manylinux_2_28_aarch64.whl": 4198959,
+     "httpcore2-2.18.4-py3-none-any.whl": 88157,
+     "httpx2-2.18.4-py3-none-any.whl": 100778,
+     "huggingface_hub-2.8.0-py3-none-any.whl": 874943,
+     "idna-3.22-py3-none-any.whl": 70668,
+     "numpy-2.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": 15933251,
+     "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl": 23196724,
+     "packaging-26.4-py3-none-any.whl": 140049,
+     "protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl": 359446,
+     "pyyaml-6.0.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl": 815143,
+     "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": 3519944,
+     "tqdm-4.70.2-py3-none-any.whl": 80326,
+     "truststore-0.10.5-py3-none-any.whl": 19017,
+     "typing_extensions-4.16.0-py3-none-any.whl": 45571
+    }
+   },
+   "Windows x64": {
+    "download_bytes": 95124273,
+    "disk_bytes": 282042381,
+    "wheels": {
+     "anyio-4.17.0-py3-none-any.whl": 134670,
+     "av-18.1.1-cp311-abi3-win_amd64.whl": 28970805,
+     "click-8.5.1-py3-none-any.whl": 126163,
+     "ctranslate2-4.9.5-cp312-cp312-win_amd64.whl": 24416072,
+     "faster_whisper-1.2.1-py3-none-any.whl": 1118909,
+     "filelock-4.7.0-py3-none-any.whl": 250968,
+     "flatbuffers-26.12.11-py3-none-any.whl": 30962,
+     "fsspec-2026.9.0-py3-none-any.whl": 221738,
+     "h11-0.16.0-py3-none-any.whl": 37515,
+     "hf_xet-1.8.2-cp38-abi3-win_amd64.whl": 4147924,
+     "httpcore2-2.18.4-py3-none-any.whl": 88157,
+     "httpx2-2.18.4-py3-none-any.whl": 100778,
+     "huggingface_hub-2.8.0-py3-none-any.whl": 874943,
+     "idna-3.22-py3-none-any.whl": 70668,
+     "numpy-2.6.0-cp312-cp312-win_amd64.whl": 14049458,
+     "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl": 16698767,
+     "packaging-26.4-py3-none-any.whl": 140049,
+     "protobuf-7.37.1-cp310-abi3-win_amd64.whl": 473735,
+     "pyyaml-6.0.5-cp312-cp312-win_amd64.whl": 154977,
+     "tokenizers-0.23.3-cp310-abi3-win_amd64.whl": 2872101,
+     "tqdm-4.70.2-py3-none-any.whl": 80326,
+     "truststore-0.10.5-py3-none-any.whl": 19017,
+     "typing_extensions-4.16.0-py3-none-any.whl": 45571
+    }
+   }
+  },
+  "no_prebuilt_wheel": {
+   "Mac Intel": [
+    "onnxruntime==1.32.0"
+   ]
+  }
+ },
+ "fw-base-auto": {
+  "python_packages": 23,
+  "model_files": [
+   "whisper-base/config.json",
+   "whisper-base/model.bin",
+   "whisper-base/tokenizer.json",
+   "whisper-base/vocabulary.txt"
+  ],
+  "model_download_bytes": 147882941,
+  "model_disk_bytes": 147882941,
+  "engine": {
+   "Linux ARM64": {
+    "download_bytes": 88627502,
+    "disk_bytes": 266337594,
+    "wheels": {
+     "anyio-4.17.0-py3-none-any.whl": 134670,
+     "av-18.1.1-cp311-abi3-manylinux_2_28_aarch64.whl": 34961431,
+     "click-8.5.1-py3-none-any.whl": 126163,
+     "ctranslate2-4.9.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": 2302170,
+     "faster_whisper-1.2.1-py3-none-any.whl": 1118909,
+     "filelock-4.7.0-py3-none-any.whl": 250968,
+     "flatbuffers-26.12.11-py3-none-any.whl": 30962,
+     "fsspec-2026.9.0-py3-none-any.whl": 221738,
+     "h11-0.16.0-py3-none-any.whl": 37515,
+     "hf_xet-1.8.2-cp38-abi3-manylinux_2_28_aarch64.whl": 4198959,
+     "httpcore2-2.18.4-py3-none-any.whl": 88157,
+     "httpx2-2.18.4-py3-none-any.whl": 100778,
+     "huggingface_hub-2.8.0-py3-none-any.whl": 874943,
+     "idna-3.22-py3-none-any.whl": 70668,
+     "numpy-2.6.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": 15933251,
+     "onnxruntime-1.32.0-cp312-cp312-manylinux_2_28_aarch64.whl": 23196724,
+     "packaging-26.4-py3-none-any.whl": 140049,
+     "protobuf-7.37.1-cp310-abi3-manylinux2014_aarch64.whl": 359446,
+     "pyyaml-6.0.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl": 815143,
+     "tokenizers-0.23.3-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl": 3519944,
+     "tqdm-4.70.2-py3-none-any.whl": 80326,
+     "truststore-0.10.5-py3-none-any.whl": 19017,
+     "typing_extensions-4.16.0-py3-none-any.whl": 45571
+    }
+   },
+   "Windows x64": {
+    "download_bytes": 95124273,
+    "disk_bytes": 282042381,
+    "wheels": {
+     "anyio-4.17.0-py3-none-any.whl": 134670,
+     "av-18.1.1-cp311-abi3-win_amd64.whl": 28970805,
+     "click-8.5.1-py3-none-any.whl": 126163,
+     "ctranslate2-4.9.5-cp312-cp312-win_amd64.whl": 24416072,
+     "faster_whisper-1.2.1-py3-none-any.whl": 1118909,
+     "filelock-4.7.0-py3-none-any.whl": 250968,
+     "flatbuffers-26.12.11-py3-none-any.whl": 30962,
+     "fsspec-2026.9.0-py3-none-any.whl": 221738,
+     "h11-0.16.0-py3-none-any.whl": 37515,
+     "hf_xet-1.8.2-cp38-abi3-win_amd64.whl": 4147924,
+     "httpcore2-2.18.4-py3-none-any.whl": 88157,
+     "httpx2-2.18.4-py3-none-any.whl": 100778,
+     "huggingface_hub-2.8.0-py3-none-any.whl": 874943,
+     "idna-3.22-py3-none-any.whl": 70668,
+     "numpy-2.6.0-cp312-cp312-win_amd64.whl": 14049458,
+     "onnxruntime-1.32.0-cp312-cp312-win_amd64.whl": 16698767,
+     "packaging-26.4-py3-none-any.whl": 140049,
+     "protobuf-7.37.1-cp310-abi3-win_amd64.whl": 473735,
+     "pyyaml-6.0.5-cp312-cp312-win_amd64.whl": 154977,
+     "tokenizers-0.23.3-cp310-abi3-win_amd64.whl": 2872101,
+     "tqdm-4.70.2-py3-none-any.whl": 80326,
+     "truststore-0.10.5-py3-none-any.whl": 19017,
+     "typing_extensions-4.16.0-py3-none-any.whl": 45571
+    }
+   }
+  },
+  "no_prebuilt_wheel": {
+   "Mac Intel": [
+    "onnxruntime==1.32.0"
+   ]
+  }
+ }
+}
